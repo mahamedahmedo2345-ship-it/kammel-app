@@ -1,0 +1,34 @@
+name: Deploy to Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: write config
+        run: |
+          printf '%s' '{"GEMINI_KEY":"'"$GEMINI_KEY"'","MODEL":"gemini-3.5-flash-lite","SUPABASE_URL":"https://avxypsiqffczipsimznu.supabase.co","SUPABASE_KEY":"sb_publishable_wC-141J4uVslJFj3GbptaQ_1VJT1_Io"}' > cfg.json
+          printf 'window.KAMMEL_CONFIG=' > config.js
+          cat cfg.json >> config.js
+          printf ';\n' >> config.js
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
