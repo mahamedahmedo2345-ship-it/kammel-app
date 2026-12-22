@@ -4,10 +4,18 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - name: write config
@@ -19,11 +27,9 @@ jobs:
           rm -f cfg.json
         env:
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
-      - name: publish gh-pages
-        run: |
-          git config user.name github-actions
-          git config user.email github-actions@github.com
-          git checkout --orphan gh-pages
-          git add -A
-          git commit -m "deploy"
-          git push -f origin gh-pages
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
