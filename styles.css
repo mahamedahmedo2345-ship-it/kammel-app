@@ -144,10 +144,15 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 .lang-btn .flag{font-size:22px}
 .lang-btn .soon{margin-inline-start:auto;font-size:11px;color:var(--muted)}
 
-.a2d-arm .a2d-f,.a2d-arm .a2d-th{opacity:0;transition:opacity .16s ease}
-.a2d-arm.pose-open .a2d-f,.a2d-arm.pose-open .a2d-th{opacity:1}
+.a2d-arm .a2d-f{opacity:0;transition:opacity .16s ease}
+.a2d-arm .a2d-th{opacity:1}
+.a2d-arm.pose-open .a2d-f{opacity:1}
 .a2d-arm.pose-1 .f1{opacity:1}
 .a2d-arm.pose-2 .f1,.a2d-arm.pose-2 .f2{opacity:1}
 @keyframes a2dGR{0%,100%{transform:rotate(-4deg)}35%{transform:rotate(-12deg)}70%{transform:rotate(2deg)}}
 @keyframes a2dGL{0%,100%{transform:rotate(4deg)}45%{transform:rotate(12deg)}78%{transform:rotate(-2deg)}}
 @keyframes a2dFG{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-22deg)}}
+
+.img-av{position:relative;width:min(100%,420px);height:100%;display:flex;align-items:flex-end;justify-content:center;transition:transform .18s ease}
+.img-av-photo{width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 14px 30px rgba(0,0,0,.45))}
+.img-av-mouth{position:absolute;display:none;pointer-events:none}
