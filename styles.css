@@ -144,7 +144,6 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 .lang-btn .flag{font-size:22px}
 .lang-btn .soon{margin-inline-start:auto;font-size:11px;color:var(--muted)}
 
-.a2d-arm{transform-box:view-box}
 .a2d-arm .a2d-f,.a2d-arm .a2d-th{opacity:0;transition:opacity .16s ease}
 .a2d-arm.pose-open .a2d-f,.a2d-arm.pose-open .a2d-th{opacity:1}
 .a2d-arm.pose-1 .f1{opacity:1}
