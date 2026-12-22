@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#12101c" />
+<title>كمّل</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div id="app">
+
+
+  <!-- اختيار اللغة -->
+  <section class="screen" id="screen-lang">
+    <div class="onboard">
+      <h2 class="center-logo" data-i18n="lang.title">اختار لغتك</h2>
+      <div class="lang-list" id="lang-list"></div>
+    </div>
+  </section>
+
+  <!-- شاشة البداية -->
+  <section class="screen active" id="screen-welcome">
+    <div class="welcome-wrap">
+      <div class="logo" data-i18n="app.name">كمّل</div>
+      <p class="tagline" data-i18n="welcome.tagline">شخصيتك، هدفك، واللي يشدّك كل يوم.</p>
+      <div class="flame" aria-hidden="true">🔥</div>
+      <button class="btn primary big" id="btn-start" data-i18n="welcome.start">يلا نبدأ</button>
+      <p class="tiny" data-i18n="welcome.beta">النسخة التجريبية الأولى</p>
+      <p class="tiny" id="btn-lang" style="cursor:pointer;text-decoration:underline">🌐 <span id="lang-label">العربية</span></p>
+    </div>
+  </section>
+
+
+  <!-- تسجيل الدخول -->
+  <section class="screen" id="screen-auth">
+    <div class="onboard">
+      <div class="logo center-logo" data-i18n="app.name">كمّل</div>
+      <p class="hint center" data-i18n="auth.hint">سجل حسابك عشان تفتح من أي جهاز وتلاقي كل حاجة.</p>
+      <input class="field" id="auth-email" type="email" placeholder="الإيميل" data-i18n-ph="auth.email" autocomplete="email" />
+      <input class="field mt8" id="auth-pass" type="password" placeholder="الباسورد" data-i18n-ph="auth.pass" autocomplete="current-password" />
+      <p class="hint err" id="auth-err"></p>
+      <button class="btn primary" id="btn-login" data-i18n="auth.login">دخول</button>
+      <button class="btn ghost" id="btn-signup" data-i18n="auth.signup">حساب جديد</button>
+    </div>
+  </section>
+
+  <!-- التسجيل -->
+  <section class="screen" id="screen-onboard">
+    <div class="onboard">
+      <div class="dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
+
+      <div class="step active" data-step="0">
+        <h2 data-i18n="ob.name">اسمك إيه؟</h2>
+        <input class="field" id="in-name" type="text" placeholder="اكتب اسمك" data-i18n-ph="ob.namePh" autocomplete="given-name" />
+        <h2 class="mt" data-i18n="ob.gender">انت</h2>
+        <div class="chips" id="chips-gender">
+          <button class="chip" data-v="male" data-i18n="ob.male">ذكر</button>
+          <button class="chip" data-v="female" data-i18n="ob.female">أنثى</button>
+        </div>
+        <h2 class="mt" data-i18n="ob.photo">وحطّ صورتك</h2>
+        <p class="hint" data-i18n="ob.photoHint">هنعمل منها شخصية كارتون شبهك، مش نسخة منك.</p>
+        <label class="photo-box" for="in-photo">
+          <img id="photo-preview" alt="" />
+          <span id="photo-cta" data-i18n="ob.upload">اضغط وارفع صورة</span>
+        </label>
+        <input id="in-photo" type="file" accept="image/*" hidden />
+        <label class="consent">
+          <input type="checkbox" id="in-consent" />
+          <span>الصورة بتاعتي وموافق تستخدمها لعمل الشخصية. الصورة بتفضل على موبايلي ومش بتترفع لأي سيرفر.</span>
+        </label>
+        <button class="btn primary" id="btn-next1" data-i18n="ob.next" disabled>التالي</button>
+      </div>
+
+      <div class="step" data-step="1">
+        <h2 data-i18n="ob.goal">هدفك إيه؟</h2>
+        <textarea class="field" id="in-goal" rows="3" placeholder="مثال: ألتزم بالجيم وأخس ٥ كيلو" data-i18n-ph="ob.goalPh"></textarea>
+        <h2 class="mt" data-i18n="ob.field">المجال</h2>
+        <div class="chips" id="chips-field">
+          <button class="chip" data-v="رياضة" data-i18n="ob.f.sport">رياضة</button>
+          <button class="chip" data-v="مذاكرة" data-i18n="ob.f.study">مذاكرة</button>
+          <button class="chip" data-v="شغل" data-i18n="ob.f.work">شغل</button>
+          <button class="chip" data-v="مهارة جديدة" data-i18n="ob.f.skill">مهارة جديدة</button>
+          <button class="chip" data-v="صحة" data-i18n="ob.f.health">صحة</button>
+        </div>
+        <h2 class="mt" data-i18n="ob.days">كام يوم في الأسبوع تقدر تلتزم؟</h2>
+        <div class="chips" id="chips-days">
+          <button class="chip" data-v="2">٢</button>
+          <button class="chip" data-v="3">٣</button>
+          <button class="chip" data-v="4">٤</button>
+          <button class="chip" data-v="5">٥</button>
+          <button class="chip" data-v="6">٦</button>
+          <button class="chip" data-v="7">٧</button>
+        </div>
+        <button class="btn primary" id="btn-next2" data-i18n="ob.next" disabled>التالي</button>
+      </div>
+
+      <div class="step" data-step="2">
+        <h2 data-i18n="ob.ready">شخصيتك جاهزة</h2>
+        <div class="preview-3d" id="preview-3d"></div>
+        <p class="hint center" data-i18n="ob.readyHint">دي الشخصية اللي هتكلمك كل يوم.</p>
+        <button class="btn primary" id="btn-finish" data-i18n="ob.startChat">ابدأ الكلام</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- التطبيق -->
+  <section class="screen" id="screen-app">
+    <header class="topbar">
+      <button class="icon-btn" id="btn-settings" aria-label="الإعدادات">⚙️</button>
+      <div class="topbar-title">
+        <strong id="top-name">صاحبك</strong>
+        <span id="top-goal" class="sub">—</span>
+      </div>
+      <button class="icon-btn" id="btn-voice" aria-label="الصوت">🔊</button>
+    </header>
+
+    <div class="stage">
+      <div class="portrait" id="portrait" hidden>
+        <div class="portrait-breathe"><div class="portrait-sway"><img id="portrait-img" alt="" /></div></div>
+        <div class="portrait-ring"></div>
+      </div>
+      <div id="avatar2d" class="avatar2d"></div>
+      <canvas id="avatar-canvas" style="display:none"></canvas>
+      <div class="stage-fade"></div>
+    </div>
+
+    <main class="chat" id="chat"></main>
+
+    <div class="composer">
+      <div class="counter" id="counter"></div>
+      <form id="chat-form">
+        <input id="chat-input" type="text" placeholder="اكتب هنا…" data-i18n-ph="app.input" autocomplete="off" />
+        <button type="submit" id="btn-send" aria-label="إرسال">➤</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- الإعدادات -->
+  <div class="sheet" id="sheet-settings" hidden>
+    <div class="sheet-inner">
+      <h3 data-i18n="set.title">الإعدادات</h3>
+      <p class="hint">الهدف: <span id="set-goal"></span></p>
+      <p class="hint">الأيام في الأسبوع: <span id="set-days"></span></p>
+      <p class="hint">المجال: <span id="set-field"></span></p>
+      <hr />
+      <button class="btn ghost" id="btn-reset-chat" data-i18n="set.resetChat">امسح المحادثة</button>
+      <button class="btn ghost" id="btn-logout" data-i18n="set.logout">تسجيل خروج</button>
+      <button class="btn danger" id="btn-delete" data-i18n="set.delete">امسح كل بياناتي</button>
+      <button class="btn" id="btn-close-settings" data-i18n="set.close">قفل</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
