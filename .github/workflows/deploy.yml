@@ -20,14 +20,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: write config
         run: |
-          printf '%s' '{"GEMINI_KEY":"'"$GEMINI_KEY"'","MODEL":"gemini-3.5-flash-lite","SUPABASE_URL":"https://avxypsiqffczipsimznu.supabase.co","SUPABASE_KEY":"sb_publishable_wC-141J4uVslJFj3GbptaQ_1VJT1_Io","HF_TOKEN":"'"$HF_TOKEN"'"}' > cfg.json
+          printf '%s' '{"MODEL":"gemini-3.5-flash-lite","SUPABASE_URL":"https://avxypsiqffczipsimznu.supabase.co","SUPABASE_KEY":"sb_publishable_wC-141J4uVslJFj3GbptaQ_1VJT1_Io","PROXY":"https://avxypsiqffczipsimznu.supabase.co/functions/v1/api"}' > cfg.json
           printf 'window.KAMMEL_CONFIG=' > config.js
           cat cfg.json >> config.js
           printf ';\n' >> config.js
           rm -f cfg.json
-        env:
-          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
