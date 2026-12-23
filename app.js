@@ -35,8 +35,8 @@
          C${n+18} ${o+60} ${n+c-4} ${o+50} ${n+c-2} ${o+14}
          C${n+24} ${o+36} ${n+14} ${o+42} ${n} ${o+42}
          C${n-14} ${o+42} ${n-24} ${o+36} ${n-c+2} ${o+14} Z" fill="${d}" opacity="0.97"/>
-       <path d="M${n-12} ${o+20} C${n-6} ${o+15} ${n+6} ${o+15} ${n+12} ${o+20}
-         C${n+6} ${o+23} ${n-6} ${o+23} ${n-12} ${o+20} Z" fill="${d}"/>`:"";t.innerHTML=`
+       <path d="M${n-10} ${o+21} C${n-5} ${o+17.5} ${n+5} ${o+17.5} ${n+10} ${o+21}
+         C${n+5} ${o+22.6} ${n-5} ${o+22.6} ${n-10} ${o+21} Z" fill="${d}"/>`:"";t.innerHTML=`
   <div class="a2d-wrap">
     <svg class="a2d" viewBox="0 0 200 250" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
       <defs>
@@ -62,13 +62,13 @@
       <g class="a2d-arm a2d-arm-l" transform="rotate(7 62 150)">
         <path d="M50 146 C45 162 44 176 46 188 L78 188 C79 174 78 158 74 146 Z" fill="url(#shirt-${a})"/>
         <rect x="52" y="180" width="20" height="24" rx="10" fill="${m}"/>
-        <ellipse cx="62" cy="210" rx="11" ry="12" fill="${m}"/>
+        <ellipse cx="62" cy="209" rx="9.5" ry="10.5" fill="${m}"/>
         <path d="M55 214 q7 6 14 0" stroke="${f}" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.55"/>
       </g>
       <g class="a2d-arm a2d-arm-r" transform="rotate(-7 138 150)">
         <path d="M126 146 C122 158 121 174 122 188 L154 188 C156 176 155 162 150 146 Z" fill="url(#shirt-${a})"/>
         <rect x="128" y="180" width="20" height="24" rx="10" fill="${m}"/>
-        <ellipse cx="138" cy="210" rx="11" ry="12" fill="${m}"/>
+        <ellipse cx="138" cy="209" rx="9.5" ry="10.5" fill="${m}"/>
         <path d="M131 214 q7 6 14 0" stroke="${f}" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.55"/>
       </g>
 
